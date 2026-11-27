@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "GradePilot — Academic Calculator",
+  "short_name": "GradePilot",
+  "description": "Internal marks, SGPA and CGPA calculator",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f7fa",
+  "theme_color": "#101b31",
+  "orientation": "portrait-primary",
+  "categories": [
+    "education",
+    "productivity"
+  ]
+}
