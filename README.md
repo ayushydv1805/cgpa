@@ -48,7 +48,25 @@ A second scheme, **Theory — Model 1**, is transcribed from the user's second a
 
 The six non-external components total 50 weighted marks; External Theory adds the remaining 50. The external-exam target simulator uses the exact 60-raw-to-50-weighted conversion from this table.
 
-The next assessment model will be added as another separate scheme when its evaluation table is supplied.
+A third scheme, **Soft Skills — Model 1**, is transcribed from the user's third assessment table:
+
+| Component | Max marks | Weighted marks |
+| --- | ---: | ---: |
+| External Viva / Voce | 40 | 40 |
+| Write X (Soft Skills) | 10 | 10 |
+| Presentation (Soft Skills) | 10 | 10 |
+| Attendance and Engagement Score (LMS) | 4 | 4 |
+| Quiz-1 (Unit-1) | 6 | 2 |
+| Quiz-2 (Unit-2) | 6 | 2 |
+| Quiz-3 (Unit-3) | 6 | 2 |
+| Live Assignment-1 (Unit-1) | 30 | 10 |
+| Live Assignment-2 (Unit-2) | 30 | 10 |
+| Live Assignment-3 (Unit-3) | 30 | 10 |
+| **Total** | **172** | **100** |
+
+The continuous-assessment rows (Write X through Live Assignment-3) add to 60 weighted marks; External Viva / Voce supplies the remaining 40. The table's wording "Write X" is retained as provided. The viva target simulator uses the 40-raw-to-40-weighted conversion.
+
+Any further assessment pattern can be added as another separate model without changing these three.
 
 The SGPA and CGPA tools use credit-weighted grade-point formulas:
 
