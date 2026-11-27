@@ -1,0 +1,8 @@
+{
+  "appId": "com.ayushydv1805.gradepilot",
+  "appName": "GradePilot",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
