@@ -13,16 +13,27 @@ A responsive, browser-based workspace that combines internal marks, SGPA and CGP
 
 ## Assessment rules represented
 
-The public overview of the supplied internal-marks calculator describes these weighted patterns:
+The current Hybrid assessment model is transcribed from the assessment table supplied by the user. All component weights are applied exactly as shown:
 
-| Scheme | Internal subtotal | External contribution |
-| --- | ---: | --- |
-| Hybrid (first and second year) | 55 | Theory: raw /60 scaled to 25; practical: raw /40 scaled to 20 |
-| Theory (first and second year) | 50 | Theory: raw /60 scaled to 50 |
-| First-year practical | 100 total | Continuous practical evaluation and external viva |
-| Second-year soft skills | 100 total | Continuous evaluation |
+| Component | Max marks | Weighted marks |
+| --- | ---: | ---: |
+| Attendance Marks | 2 | 2 |
+| MST-1 Hybrid | 20 | 5 |
+| MST-2 Hybrid | 20 | 5 |
+| Practical assessment-1 | 30 | 7.5 |
+| Practical assessment-2 | 30 | 7.5 |
+| Practical assessment-3 / Project Evaluation | 30 | 7.5 |
+| Case Study or Course Project | 20 | 5 |
+| Practical Mid Term | 30 | 7.5 |
+| Surprise Test or Quiz | 12 | 3 |
+| Assignment Mark | 12 | 5 |
+| End Term Theory Exam | 60 | 25 |
+| Practical End Term | 40 | 20 |
+| **Total** | **306** | **100** |
 
-For hybrid and theory schemes, enter the combined **weighted internal subtotal** shown by your course plan. The public scheme overview does not publish the mark/weight split for each individual internal component, so this app intentionally does not invent those component weights.
+The first ten rows form the 55-mark internal/continuous-assessment subtotal. The end-term theory and practical contributions complete the 100-mark result. Each raw score is scaled independently as (marks earned / max marks) × weighted marks. The unusual Assignment Mark mapping (12 raw marks to 5 weighted marks) is intentionally preserved as shown in the supplied table.
+
+The Theory-only and other assessment patterns remain separate and will be filled from their respective evaluation tables when supplied.
 
 The SGPA and CGPA tools use credit-weighted grade-point formulas:
 
