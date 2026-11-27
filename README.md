@@ -33,7 +33,22 @@ The current Hybrid assessment model is transcribed from the assessment table sup
 
 The first ten rows form the 55-mark internal/continuous-assessment subtotal. The end-term theory and practical contributions complete the 100-mark result. Each raw score is scaled independently as (marks earned / max marks) × weighted marks. The unusual Assignment Mark mapping (12 raw marks to 5 weighted marks) is intentionally preserved as shown in the supplied table.
 
-The Theory-only and other assessment patterns remain separate and will be filled from their respective evaluation tables when supplied.
+A second scheme, **Theory — Model 1**, is transcribed from the user's second assessment table:
+
+| Component | Max marks | Weighted marks |
+| --- | ---: | ---: |
+| Attendance Marks | 2 | 2 |
+| Mid-Semester Test-1 | 20 | 10 |
+| Mid-Semester Test-2 | 20 | 10 |
+| External Theory | 60 | 50 |
+| Assignment | 12 | 12 |
+| Surprise Test/Quiz | 12 | 6 |
+| Case Study/Course Project | 20 | 10 |
+| **Total** | **146** | **100** |
+
+The six non-external components total 50 weighted marks; External Theory adds the remaining 50. The external-exam target simulator uses the exact 60-raw-to-50-weighted conversion from this table.
+
+The next assessment model will be added as another separate scheme when its evaluation table is supplied.
 
 The SGPA and CGPA tools use credit-weighted grade-point formulas:
 
