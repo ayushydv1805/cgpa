@@ -7,12 +7,12 @@
 
   const schemeData = {
     first: [
-      { id: "hybrid", name: "Hybrid subjects", icon: "▤", meta: "10 components · 55 internal", desc: "55 internal + theory /60 → 25 + practical /40 → 20", internalMax: 55, type: "detailed" },
+      { id: "hybrid", name: "Provided hybrid model", icon: "▤", meta: "12 rows · 100 weighted marks", desc: "10 internal components · theory 25 · practical 20", internalMax: 55, type: "detailed" },
       { id: "theory", name: "Theory subjects", icon: "▥", meta: "6 components · 50 internal", desc: "50 internal + theory /60 → 50", internalMax: 50, type: "theory" },
       { id: "practical", name: "Practical subjects", icon: "⚙", meta: "5 components · 100 total", desc: "Continuous practical assessment and external viva", internalMax: 100, type: "total" }
     ],
     second: [
-      { id: "hybrid", name: "Hybrid subjects", icon: "▤", meta: "10 components · 55 internal", desc: "55 internal + theory /60 → 25 + practical /40 → 20", internalMax: 55, type: "detailed" },
+      { id: "hybrid", name: "Provided hybrid model", icon: "▤", meta: "12 rows · 100 weighted marks", desc: "10 internal components · theory 25 · practical 20", internalMax: 55, type: "detailed" },
       { id: "theory", name: "Theory subjects", icon: "▥", meta: "6 components · 50 internal", desc: "50 internal + theory /60 → 50", internalMax: 50, type: "theory" },
       { id: "soft", name: "Soft skills", icon: "✧", meta: "10 components · 100 total", desc: "Continuous evaluation including assignments, quizzes and viva", internalMax: 100, type: "total" }
     ]
@@ -172,11 +172,19 @@
   }
 
   function calculateInternal() {
-    if (!validateInternalFields()) return null;
+    if (!validateInternalFields()) {
+      state.lastInternal = null;
+      $("#internal-result-content").classList.add("hidden");
+      $(".result-placeholder", $("#internal-result")).classList.remove("hidden");
+      return null;
+    }
     const scheme = currentScheme();
     const inputs = $$(".internal-input");
     const hasAny = inputs.some(input => input.value.trim() !== "");
     if (!hasAny) {
+      state.lastInternal = null;
+      $("#internal-result-content").classList.add("hidden");
+      $(".result-placeholder", $("#internal-result")).classList.remove("hidden");
       toast("Enter your marks first.");
       return null;
     }
