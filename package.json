@@ -1,0 +1,63 @@
+{
+  "name": "gradepilot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GradePilot academic marks, SGPA and CGPA calculators",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "mobile:prepare": "node scripts/prepare-mobile.mjs",
+    "android:build": "npm run mobile:prepare && npx cap add android && npx cap sync android",
+    "desktop:dist": "electron-builder --win nsis portable"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0",
+    "electron": "latest",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.ayushydv1805.gradepilot",
+    "productName": "GradePilot",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "styles.css",
+      "app.js",
+      "manifest.webmanifest",
+      "service-worker.js",
+      "assets/**/*",
+      "desktop/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false,
+      "artifactName": "GradePilot-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "GradePilot"
+    }
+  }
+}
