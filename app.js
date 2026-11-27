@@ -7,12 +7,12 @@
 
   const schemeData = {
     first: [
-      { id: "hybrid", name: "Hybrid subjects", icon: "▤", meta: "10 components · 55 internal", desc: "55 internal + theory /60 → 25 + practical /40 → 20", internalMax: 55, type: "hybrid" },
+      { id: "hybrid", name: "Hybrid subjects", icon: "▤", meta: "10 components · 55 internal", desc: "55 internal + theory /60 → 25 + practical /40 → 20", internalMax: 55, type: "detailed" },
       { id: "theory", name: "Theory subjects", icon: "▥", meta: "6 components · 50 internal", desc: "50 internal + theory /60 → 50", internalMax: 50, type: "theory" },
       { id: "practical", name: "Practical subjects", icon: "⚙", meta: "5 components · 100 total", desc: "Continuous practical assessment and external viva", internalMax: 100, type: "total" }
     ],
     second: [
-      { id: "hybrid", name: "Hybrid subjects", icon: "▤", meta: "10 components · 55 internal", desc: "55 internal + theory /60 → 25 + practical /40 → 20", internalMax: 55, type: "hybrid" },
+      { id: "hybrid", name: "Hybrid subjects", icon: "▤", meta: "10 components · 55 internal", desc: "55 internal + theory /60 → 25 + practical /40 → 20", internalMax: 55, type: "detailed" },
       { id: "theory", name: "Theory subjects", icon: "▥", meta: "6 components · 50 internal", desc: "50 internal + theory /60 → 50", internalMax: 50, type: "theory" },
       { id: "soft", name: "Soft skills", icon: "✧", meta: "10 components · 100 total", desc: "Continuous evaluation including assignments, quizzes and viva", internalMax: 100, type: "total" }
     ]
@@ -83,18 +83,49 @@
 
   function renderInternalFields() {
     const scheme = currentScheme();
+    $("#internal-form-title").textContent = scheme.name;
+    $("#internal-result-content").classList.add("hidden");
+    $(".result-placeholder", $("#internal-result")).classList.remove("hidden");
+    state.lastInternal = null;
+    $("#target-output").textContent = "Enter your marks above to simulate a target.";
+    $("#target-score").value = "75";
+
+    if (scheme.type === "detailed") {
+      $("#internal-form-note").textContent = "Enter the raw marks you earned in each assessment. Every component is automatically converted to the exact weighted marks shown in your assessment model.";
+
+      const internalComponents = [
+        { id: "component-attendance", label: "Attendance Marks", max: 2, weight: 2 },
+        { id: "component-mst1", label: "MST-1 Hybrid", max: 20, weight: 5 },
+        { id: "component-mst2", label: "MST-2 Hybrid", max: 20, weight: 5 },
+        { id: "component-practical1", label: "Practical assessment-1", max: 30, weight: 7.5 },
+        { id: "component-practical2", label: "Practical assessment-2", max: 30, weight: 7.5 },
+        { id: "component-practical3", label: "Practical assessment-3 / Project Evaluation", max: 30, weight: 7.5 },
+        { id: "component-case-study", label: "Case Study or Course Project", max: 20, weight: 5 },
+        { id: "component-practical-mid", label: "Practical Mid Term", max: 30, weight: 7.5 },
+        { id: "component-quiz", label: "Surprise Test or Quiz", max: 12, weight: 3 },
+        { id: "component-assignment", label: "Assignment Mark", max: 12, weight: 5 }
+      ];
+      const makeInput = (field, group) =>
+        '<div class="component-field"><label class="field-label" for="' + field.id + '">' + field.label + '<span>MAX ' + field.max + ' · WEIGHT ' + field.weight + '</span></label>' +
+        '<input class="text-input internal-input" id="' + field.id + '" type="number" min="0" max="' + field.max + '" step="0.5" inputmode="decimal" placeholder="0 – ' + field.max + '" data-max="' + field.max + '" data-weight="' + field.weight + '" data-group="' + group + '" /></div>';
+
+      $("#internal-fields").innerHTML =
+        '<div class="field-section"><div class="field-section-title"><strong>Internal / continuous assessment</strong><span>55 weighted marks</span></div><div class="component-grid">' +
+        internalComponents.map(field => makeInput(field, "internal")).join("") +
+        '</div></div>' +
+        '<div class="field-section"><div class="field-section-title"><strong>End-term examinations</strong><span>45 weighted marks</span></div><div class="component-grid">' +
+        makeInput({ id: "theory-score", label: "End Term Theory Exam", max: 60, weight: 25 }, "theory") +
+        makeInput({ id: "practical-score", label: "Practical End Term", max: 40, weight: 20 }, "practical") +
+        '</div></div>';
+
+      $("#target-box").classList.remove("hidden");
+      return;
+    }
+
     const title = scheme.name;
-    $("#internal-form-title").textContent = title;
     let note = "";
     let fields = [];
-    if (scheme.type === "hybrid") {
-      note = "Enter the already-weighted continuous assessment total, then add your raw external theory and practical marks. The final score is calculated out of 100.";
-      fields = [
-        { id: "internal-score", label: "Weighted continuous assessment", max: 55, hint: "55 weighted marks", step: "0.5" },
-        { id: "theory-score", label: "External theory exam", max: 60, hint: "Raw marks out of 60", step: "0.5" },
-        { id: "practical-score", label: "External practical exam", max: 40, hint: "Raw marks out of 40", step: "0.5" }
-      ];
-    } else if (scheme.type === "theory") {
+    if (scheme.type === "theory") {
       note = "Enter the weighted internal subtotal and your raw external theory marks. The external paper is converted from 60 raw marks to 50 weighted marks.";
       fields = [
         { id: "internal-score", label: "Weighted continuous assessment", max: 50, hint: "50 weighted marks", step: "0.5" },
@@ -114,13 +145,7 @@
       '<div class="field-row"><div><label class="field-label" for="' + field.id + '">' + field.label + '</label><div class="field-hint">' + field.hint + '</div></div>' +
       '<input class="text-input internal-input" id="' + field.id + '" type="number" min="0" max="' + field.max + '" step="' + field.step + '" placeholder="0 – ' + field.max + '" inputmode="decimal" data-max="' + field.max + '" /></div>'
     ).join("");
-
     $("#target-box").classList.toggle("hidden", scheme.type === "total");
-    $("#internal-result-content").classList.add("hidden");
-    $(".result-placeholder", $("#internal-result")).classList.remove("hidden");
-    state.lastInternal = null;
-    $("#target-output").textContent = "Enter your marks above to simulate a target.";
-    $("#target-score").value = "75";
   }
 
   function readField(id) {
@@ -149,39 +174,54 @@
   function calculateInternal() {
     if (!validateInternalFields()) return null;
     const scheme = currentScheme();
-    const internal = readField("internal-score");
-    const theory = readField("theory-score");
-    const practical = readField("practical-score");
-    const hasAny = [internal, theory, practical].some(value => value !== null);
+    const inputs = $$(".internal-input");
+    const hasAny = inputs.some(input => input.value.trim() !== "");
     if (!hasAny) {
       toast("Enter your marks first.");
       return null;
     }
 
-    const parts = [];
     let total = 0;
-    if (internal !== null) {
-      total += internal;
-      parts.push({ label: scheme.type === "total" ? "Weighted assessment" : "Internal subtotal", value: internal });
-    }
-    if (scheme.type === "hybrid" && theory !== null) {
-      const weighted = theory * 25 / 60;
-      total += weighted;
-      parts.push({ label: "Theory contribution", value: weighted, note: theory + " / 60 raw" });
-    } else if (scheme.type === "theory" && theory !== null) {
-      const weighted = theory * 50 / 60;
-      total += weighted;
-      parts.push({ label: "Theory contribution", value: weighted, note: theory + " / 60 raw" });
-    }
-    if (scheme.type === "hybrid" && practical !== null) {
-      const weighted = practical * 20 / 40;
-      total += weighted;
-      parts.push({ label: "Practical contribution", value: weighted, note: practical + " / 40 raw" });
+    const parts = [];
+    let internalWeighted = 0;
+    let practicalWeighted = 0;
+    const theory = readField("theory-score");
+    const practical = readField("practical-score");
+
+    if (scheme.type === "detailed") {
+      inputs.forEach(input => {
+        const raw = input.value.trim() === "" ? null : Number(input.value);
+        const max = Number(input.dataset.max);
+        const weight = Number(input.dataset.weight);
+        const contribution = raw === null ? 0 : raw / max * weight;
+        total += contribution;
+        if (input.dataset.group === "internal") internalWeighted += contribution;
+        if (input.dataset.group === "practical") practicalWeighted = contribution;
+        parts.push({
+          label: input.labels && input.labels[0] ? input.labels[0].childNodes[0].textContent.trim() : input.id,
+          value: contribution,
+          note: (raw === null ? "not entered" : raw + " / " + max + " raw") + " · weight " + weight
+        });
+      });
+    } else {
+      const internal = readField("internal-score");
+      if (internal !== null) {
+        total += internal;
+        internalWeighted = internal;
+        parts.push({ label: scheme.type === "total" ? "Weighted assessment" : "Internal subtotal", value: internal });
+      }
+      if (scheme.type === "theory" && theory !== null) {
+        const weighted = theory * 50 / 60;
+        total += weighted;
+        parts.push({ label: "Theory contribution", value: weighted, note: theory + " / 60 raw" });
+      }
     }
 
-    const expectedMax = scheme.type === "hybrid" ? 100 : scheme.type === "theory" ? 100 : 100;
-    total = Math.max(0, Math.min(expectedMax, total));
-    const result = { total, parts, year: state.year, scheme: scheme.name, type: scheme.type, internal, theory, practical };
+    total = Math.max(0, Math.min(100, total));
+    const result = {
+      total, parts, year: state.year, scheme: scheme.name, type: scheme.type,
+      internal: internalWeighted, theory, practical, practicalWeighted
+    };
     state.lastInternal = result;
     showInternalResult(result);
     updateTarget();
@@ -214,17 +254,12 @@
     }
     let needed;
     let examMax;
-    let examName;
-    if (result.type === "hybrid") {
-      const internal = result.internal || 0;
-      const practicalWeighted = (result.practical || 0) * 20 / 40;
-      needed = (target - internal - practicalWeighted) * 60 / 25;
+    if (result.type === "detailed") {
+      needed = (target - result.internal - result.practicalWeighted) * 60 / 25;
       examMax = 60;
-      examName = "theory exam";
     } else if (result.type === "theory") {
-      needed = (target - (result.internal || 0)) * 60 / 50;
+      needed = (target - result.internal) * 60 / 50;
       examMax = 60;
-      examName = "theory exam";
     } else {
       return;
     }
@@ -232,9 +267,9 @@
     if (needed <= 0) {
       $("#target-output").textContent = "Your entered weighted marks already meet this target.";
     } else if (needed > examMax) {
-      $("#target-output").textContent = "This target is not reachable with the remaining " + examName + " alone (maximum " + examMax + " raw marks).";
+      $("#target-output").textContent = "This target is not reachable with the remaining theory exam alone (maximum " + examMax + " raw marks).";
     } else {
-      $("#target-output").textContent = "You need at least " + (Math.ceil(needed * 100) / 100).toFixed(2) + " / " + examMax + " raw marks in the " + examName + ".";
+      $("#target-output").textContent = "You need at least " + (Math.ceil(needed * 100) / 100).toFixed(2) + " / " + examMax + " raw marks in the theory exam.";
     }
   }
 
