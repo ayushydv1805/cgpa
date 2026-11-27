@@ -7,7 +7,7 @@
   "scripts": {
     "mobile:prepare": "node scripts/prepare-mobile.mjs",
     "android:build": "npm run mobile:prepare && npx cap add android && npx cap sync android",
-    "desktop:dist": "electron-builder --win nsis portable"
+    "desktop:dist": "electron-builder --win nsis portable --publish never"
   },
   "dependencies": {
     "@capacitor/android": "^8.0.0",
@@ -60,5 +60,6 @@
       "shortcutName": "GradePilot",
       "artifactName": "GradePilot-Setup-${version}-${arch}.${ext}"
     }
-  }
+  },
+  "author": "Ayush Yadav"
 }
