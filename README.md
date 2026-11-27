@@ -67,6 +67,18 @@ A third scheme, **Soft Skills — Model 1**, is transcribed from the user's thir
 The continuous-assessment rows (Write X through Live Assignment-3) add to 60 weighted marks; External Viva / Voce supplies the remaining 40. The table's wording "Write X" is retained as provided. The viva target simulator uses the 40-raw-to-40-weighted conversion.
 
 Any further assessment pattern can be added as another separate model without changing these three.
+## Downloadable apps
+
+The GitHub Actions workflow **Build GradePilot downloads** builds:
+- Android debug APK (`GradePilot-Android-APK` artifact).
+- Windows x64 installer and portable executable (`GradePilot-Windows` artifact).
+
+The Android build uses Capacitor 8 and an Android SDK installed by the CI runner. The Windows build packages the same local HTML/CSS/JavaScript app with Electron. Both run fully offline after installation; saved calculations remain in the device's browser/app storage.
+
+To download the newest builds, open the repository's Actions tab, select the latest successful **Build GradePilot downloads** run, then download the Android and Windows artifacts from the Artifacts section. The APK is a debug-signed test build, not a Play Store release-signed APK.
+
+On Windows, use the NSIS installer for a normal installation or the portable executable to run without installing. On Android, allow installation from the browser or file manager when prompted, then open GradePilot.
+
 
 The SGPA and CGPA tools use credit-weighted grade-point formulas:
 
