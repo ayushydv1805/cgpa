@@ -14,7 +14,7 @@
     second: [
       { id: "hybrid", name: "Provided hybrid model", icon: "▤", meta: "12 rows · 100 weighted marks", desc: "10 internal components · theory 25 · practical 20", internalMax: 55, type: "detailed" },
       { id: "theory", name: "Theory — Model 1", icon: "▥", meta: "7 rows · 100 weighted marks", desc: "50 internal components · external theory 50", internalMax: 50, type: "detailed-theory" },
-      { id: "soft", name: "Soft skills", icon: "✧", meta: "10 components · 100 total", desc: "Continuous evaluation including assignments, quizzes and viva", internalMax: 100, type: "total" }
+      { id: "soft", name: "Soft Skills — Model 1", icon: "✧", meta: "10 rows · 100 weighted marks", desc: "60 continuous assessment · external viva 40", internalMax: 60, type: "detailed-soft" }
     ]
   };
 
@@ -90,13 +90,17 @@
     $("#target-output").textContent = "Enter your marks above to simulate a target.";
     $("#target-score").value = "75";
 
-    if (scheme.type === "detailed" || scheme.type === "detailed-theory") {
+    if (["detailed", "detailed-theory", "detailed-soft"].includes(scheme.type)) {
       const isHybrid = scheme.type === "detailed";
+      const isTheory = scheme.type === "detailed-theory";
+      const isSoft = scheme.type === "detailed-soft";
       $("#internal-form-note").textContent = isHybrid
         ? "Enter raw marks for each assessment. Each row is converted to the exact weighted marks from your Hybrid evaluation table."
-        : "Enter raw marks for each assessment. Each row is converted to the exact weighted marks from your Theory Model 1 evaluation table.";
+        : isTheory
+          ? "Enter raw marks for each assessment. Each row is converted to the exact weighted marks from your Theory Model 1 evaluation table."
+          : "Enter raw marks for each assessment. Each row is converted to the exact weighted marks from your Soft Skills evaluation table.";
 
-      const internalComponents = isHybrid ? [
+      const hybridComponents = [
         { id: "component-attendance", label: "Attendance Marks", max: 2, weight: 2 },
         { id: "component-mst1", label: "MST-1 Hybrid", max: 20, weight: 5 },
         { id: "component-mst2", label: "MST-2 Hybrid", max: 20, weight: 5 },
@@ -107,29 +111,44 @@
         { id: "component-practical-mid", label: "Practical Mid Term", max: 30, weight: 7.5 },
         { id: "component-quiz", label: "Surprise Test or Quiz", max: 12, weight: 3 },
         { id: "component-assignment", label: "Assignment Mark", max: 12, weight: 5 }
-      ] : [
+      ];
+      const theoryComponents = [
         { id: "component-attendance", label: "Attendance Marks", max: 2, weight: 2 },
         { id: "component-mst1", label: "Mid-Semester Test-1", max: 20, weight: 10 },
         { id: "component-mst2", label: "Mid-Semester Test-2", max: 20, weight: 10 },
         { id: "component-assignment", label: "Assignment", max: 12, weight: 12 },
-        { id: "component-quiz", label: "Surprise Test / Quiz", max: 12, weight: 6 },
-        { id: "component-case-study", label: "Case Study / Course Project", max: 20, weight: 10 }
+        { id: "component-quiz", label: "Surprise Test/Quiz", max: 12, weight: 6 },
+        { id: "component-case-study", label: "Case Study/Course Project", max: 20, weight: 10 }
       ];
+      const softComponents = [
+        { id: "component-write-x", label: "Write X (Soft Skills)", max: 10, weight: 10 },
+        { id: "component-presentation", label: "Presentation (Soft Skills)", max: 10, weight: 10 },
+        { id: "component-attendance-lms", label: "Attendance and Engagement Score (LMS)", max: 4, weight: 4 },
+        { id: "component-quiz1", label: "Quiz-1 (Unit-1)", max: 6, weight: 2 },
+        { id: "component-quiz2", label: "Quiz-2 (Unit-2)", max: 6, weight: 2 },
+        { id: "component-quiz3", label: "Quiz-3 (Unit-3)", max: 6, weight: 2 },
+        { id: "component-live-assignment1", label: "Live Assignment-1 (Unit-1)", max: 30, weight: 10 },
+        { id: "component-live-assignment2", label: "Live Assignment-2 (Unit-2)", max: 30, weight: 10 },
+        { id: "component-live-assignment3", label: "Live Assignment-3 (Unit-3)", max: 30, weight: 10 }
+      ];
+      const internalComponents = isHybrid ? hybridComponents : isTheory ? theoryComponents : softComponents;
 
       const makeInput = (field, group) =>
         '<div class="component-field"><label class="field-label" for="' + field.id + '">' + field.label + '<span>MAX ' + field.max + ' · WEIGHT ' + field.weight + '</span></label>' +
         '<input class="text-input internal-input" id="' + field.id + '" type="number" min="0" max="' + field.max + '" step="0.5" inputmode="decimal" placeholder="0 – ' + field.max + '" data-max="' + field.max + '" data-weight="' + field.weight + '" data-group="' + group + '" data-label="' + field.label + '" /></div>';
 
-      const internalWeight = isHybrid ? 55 : 50;
-      const externalTitle = isHybrid ? "End-term examinations" : "External examination";
-      const externalWeight = isHybrid ? 45 : 50;
+      const internalWeight = isHybrid ? 55 : isTheory ? 50 : 60;
+      const externalTitle = isHybrid ? "End-term examinations" : isTheory ? "External examination" : "External viva / voce";
+      const externalWeight = isHybrid ? 45 : isTheory ? 50 : 40;
       const externalInputs = isHybrid
         ? makeInput({ id: "theory-score", label: "End Term Theory Exam", max: 60, weight: 25 }, "theory") +
           makeInput({ id: "practical-score", label: "Practical End Term", max: 40, weight: 20 }, "practical")
-        : makeInput({ id: "theory-score", label: "External Theory", max: 60, weight: 50 }, "theory");
+        : isTheory
+          ? makeInput({ id: "theory-score", label: "External Theory", max: 60, weight: 50 }, "theory")
+          : makeInput({ id: "theory-score", label: "External Viva / Voce", max: 40, weight: 40 }, "theory");
 
       $("#internal-fields").innerHTML =
-        '<div class="field-section"><div class="field-section-title"><strong>Internal / continuous assessment</strong><span>' + internalWeight + ' weighted marks</span></div><div class="component-grid">' +
+        '<div class="field-section"><div class="field-section-title"><strong>' + (isSoft ? "Continuous assessment" : "Internal / continuous assessment") + '</strong><span>' + internalWeight + ' weighted marks</span></div><div class="component-grid">' +
         internalComponents.map(field => makeInput(field, "internal")).join("") +
         '</div></div>' +
         '<div class="field-section"><div class="field-section-title"><strong>' + externalTitle + '</strong><span>' + externalWeight + ' weighted marks</span></div><div class="component-grid">' +
@@ -214,7 +233,7 @@
     const practical = readField("practical-score");
     let theoryWeight = 0;
 
-    if (scheme.type === "detailed" || scheme.type === "detailed-theory") {
+    if (["detailed", "detailed-theory", "detailed-soft"].includes(scheme.type)) {
       inputs.forEach(input => {
         const raw = input.value.trim() === "" ? null : Number(input.value);
         const max = Number(input.dataset.max);
@@ -281,8 +300,9 @@
       return;
     }
     let needed;
-    let examMax = 60;
-    if (result.type === "detailed" || result.type === "detailed-theory") {
+    let examMax = result.type === "detailed-soft" ? 40 : 60;
+    let examLabel = result.type === "detailed-soft" ? "external viva / voce" : "theory exam";
+    if (["detailed", "detailed-theory", "detailed-soft"].includes(result.type)) {
       needed = (target - result.internal - result.practicalWeighted) * examMax / result.theoryWeight;
     } else if (result.type === "theory") {
       needed = (target - result.internal) * 60 / 50;
@@ -293,9 +313,9 @@
     if (needed <= 0) {
       $("#target-output").textContent = "Your entered weighted marks already meet this target.";
     } else if (needed > examMax) {
-      $("#target-output").textContent = "This target is not reachable with the remaining theory exam alone (maximum " + examMax + " raw marks).";
+      $("#target-output").textContent = "This target is not reachable with the remaining " + examLabel + " alone (maximum " + examMax + " raw marks).";
     } else {
-      $("#target-output").textContent = "You need at least " + (Math.ceil(needed * 100) / 100).toFixed(2) + " / " + examMax + " raw marks in the theory exam.";
+      $("#target-output").textContent = "You need at least " + (Math.ceil(needed * 100) / 100).toFixed(2) + " / " + examMax + " raw marks in the " + examLabel + ".";
     }
   }
 
