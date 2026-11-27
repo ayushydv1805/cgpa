@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   android:
@@ -34,7 +34,7 @@ jobs:
           node-version: 22
 
       - name: Set up Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
@@ -44,7 +44,7 @@ jobs:
           SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
-          yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses
+          yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses || true
           "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --install "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Install dependencies
@@ -97,6 +97,42 @@ jobs:
           name: GradePilot-Windows
           path: |
             dist/*.exe
-            dist/*.blockmap
           if-no-files-found: error
           retention-days: 30
+
+  release:
+    name: Publish direct downloads
+    needs: [android, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download Android APK
+        uses: actions/download-artifact@v4
+        with:
+          name: GradePilot-Android-APK
+          path: release/android
+
+      - name: Download Windows installers
+        uses: actions/download-artifact@v4
+        with:
+          name: GradePilot-Windows
+          path: release/windows
+
+      - name: Prepare release files
+        shell: bash
+        run: |
+          mkdir -p release/assets
+          cp release/android/app-debug.apk release/assets/GradePilot.apk
+          find release/windows -maxdepth 1 -type f -name '*.exe' -exec cp {} release/assets/ \;
+          test -s release/assets/GradePilot.apk
+          test "$(find release/assets -maxdepth 1 -type f -name '*.exe' | wc -l)" -ge 1
+          ls -lh release/assets
+
+      - name: Publish release with individual files
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: gradepilot-downloads-${{ github.run_number }}
+          name: GradePilot Downloads ${{ github.run_number }}
+          make_latest: true
+          files: release/assets/*
