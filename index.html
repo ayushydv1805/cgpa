@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101b31" />
+  <meta name="description" content="A focused academic calculator for internal marks, SGPA and CGPA." />
+  <title>GradePilot — Academic Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="GradePilot home" data-go="overview">
+        <span class="brand-mark">G<span>+</span></span>
+        <span class="brand-copy"><strong>GradePilot</strong><small>ACADEMIC WORKSPACE</small></span>
+      </a>
+
+      <div class="side-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-panel-link="overview"><span class="nav-icon">⌂</span><span>Overview</span></button>
+        <button class="nav-item" data-panel-link="internal"><span class="nav-icon">▤</span><span>Internal marks</span></button>
+        <button class="nav-item" data-panel-link="sgpa"><span class="nav-icon">◈</span><span>SGPA calculator</span></button>
+        <button class="nav-item" data-panel-link="cgpa"><span class="nav-icon">▦</span><span>CGPA calculator</span></button>
+        <button class="nav-item" data-panel-link="saved"><span class="nav-icon">▣</span><span>Saved results</span><span class="nav-count" id="saved-count">0</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="privacy-card">
+          <span class="privacy-icon">⌑</span>
+          <strong>Your data stays yours</strong>
+          <p>Calculations are processed in this browser. Saved results stay on this device.</p>
+        </div>
+        <div class="side-foot">BUILT FOR STUDENTS <span>•</span> V1.0</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-sep">/</span><strong id="page-name">Overview</strong></div>
+        <div class="topbar-right"><span class="status-dot"></span><span>Ready to calculate</span><span class="top-avatar">GP</span></div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page-panel active" id="panel-overview" data-panel="overview">
+          <div class="welcome-row">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> YOUR ACADEMIC CONTROL ROOM</div>
+              <h1>Make every mark <span>count.</span></h1>
+              <p class="lead">Your internal marks, semester GPA and cumulative GPA — together in one clear workspace.</p>
+            </div>
+            <div class="welcome-chip"><span class="chip-spark">✦</span><span>Made for focused progress</span></div>
+          </div>
+
+          <div class="hero-panel">
+            <div class="hero-content">
+              <span class="hero-kicker">ACADEMIC CALCULATOR SUITE</span>
+              <h2>Know where you stand.<br/><em>Plan what comes next.</em></h2>
+              <p>Calculate your current performance, test exam targets and keep track of your semester journey.</p>
+              <button class="btn btn-primary" data-go="internal">Open calculators <span>→</span></button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+              <div class="hero-ring"><span class="ring-label">YOUR GPA</span><strong>10<span>.0</span></strong><small>THE GOAL IS YOURS</small></div>
+              <div class="float-card float-top"><span class="float-icon">↗</span><span><small>Semester progress</small><b>On track</b></span></div>
+              <div class="float-card float-bottom"><span class="mini-bars"><i></i><i></i><i></i><i></i><i></i></span><span><small>Every subject</small><b>One clear view</b></span></div>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <div><span class="eyebrow">YOUR TOOLKIT</span><h2>Pick up where you need</h2></div>
+            <span class="section-note">Three tools. One workspace.</span>
+          </div>
+          <div class="tool-grid">
+            <button class="tool-card" data-go="internal">
+              <span class="tool-icon icon-amber">▤</span><span class="tool-tag">01 / MARKS</span>
+              <strong>Internal marks</strong><p>Check weighted internal scores and simulate your end-term exam target.</p><span class="tool-link">Calculate marks <b>↗</b></span>
+            </button>
+            <button class="tool-card" data-go="sgpa">
+              <span class="tool-icon icon-blue">◈</span><span class="tool-tag">02 / SEMESTER</span>
+              <strong>SGPA calculator</strong><p>Combine subject grade points with their credits to calculate semester GPA.</p><span class="tool-link">Calculate SGPA <b>↗</b></span>
+            </button>
+            <button class="tool-card" data-go="cgpa">
+              <span class="tool-icon icon-green">▦</span><span class="tool-tag">03 / CUMULATIVE</span>
+              <strong>CGPA calculator</strong><p>Track semester results and calculate your credit-weighted cumulative GPA.</p><span class="tool-link">Calculate CGPA <b>↗</b></span>
+            </button>
+          </div>
+
+          <div class="formula-strip">
+            <div class="formula-symbol">ƒ</div>
+            <div><strong>Transparent calculations</strong><p>See the credit weights and mark conversions behind every result — no hidden shortcuts.</p></div>
+            <span class="formula-pill">FORMULA-FIRST</span>
+          </div>
+          <footer class="page-footer"><span>GradePilot © 2026</span><span>Calculate clearly. Plan confidently.</span></footer>
+        </section>
+
+        <section class="page-panel" id="panel-internal" data-panel="internal">
+          <div class="page-intro">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> CONTINUOUS ASSESSMENT</div><h1>Internal marks <span>calculator.</span></h1><p class="lead">Add your weighted internal total and exam marks to see your estimated score out of 100.</p></div>
+            <div class="intro-mark">01 <span>/ 03</span></div>
+          </div>
+          <div class="step-card">
+            <div class="step-heading"><div><span class="step-number">01</span><div><strong>Choose your academic stage</strong><small>Select the assessment structure that applies to you.</small></div></div><span class="step-meta">CHOOSE YEAR</span></div>
+            <div class="choice-row" id="year-choices">
+              <button class="choice-btn selected" data-year="second"><strong>Second year</strong><span>Semesters 3 &amp; 4</span></button>
+              <button class="choice-btn" data-year="first"><strong>First year</strong><span>Semesters 1 &amp; 2</span></button>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-heading"><div><span class="step-number">02</span><div><strong>Select evaluation type</strong><small>Choose the pattern used by your subject.</small></div></div><span class="step-meta">ASSESSMENT SCHEME</span></div>
+            <div class="scheme-grid" id="scheme-choices"></div>
+          </div>
+          <div class="calculator-layout">
+            <div class="form-card">
+              <div class="card-title-row"><div><span class="eyebrow">MARKS ENTRY</span><h2 id="internal-form-title">Hybrid subject</h2></div><span class="small-badge">OUT OF 100</span></div>
+              <p class="muted-copy" id="internal-form-note"></p>
+              <div id="internal-fields" class="field-stack"></div>
+              <div class="target-box" id="target-box">
+                <div class="target-heading"><span class="target-icon">◎</span><div><strong>Exam target simulator</strong><small>Find the minimum external marks needed for your goal.</small></div></div>
+                <label class="field-label" for="target-score">Desired final score <span>OUT OF 100</span></label>
+                <input class="text-input" id="target-score" type="number" min="0" max="100" step="0.5" value="75" />
+                <div class="target-output" id="target-output">Enter your marks above to simulate a target.</div>
+              </div>
+              <div class="button-row">
+                <button class="btn btn-primary" id="calculate-internal">Calculate marks <span>→</span></button>
+                <button class="btn btn-quiet" id="reset-internal">Reset</button>
+              </div>
+              <p class="fine-print">The public scheme overview lists the total weighted components, but not each individual component's weight. Enter the combined weighted internal subtotal shown on your course plan.</p>
+            </div>
+            <aside class="result-card" id="internal-result">
+              <div class="result-top"><span class="result-label">YOUR ESTIMATED SCORE</span><span class="result-live"><i></i> LIVE RESULT</span></div>
+              <div class="result-placeholder"><div class="placeholder-icon">Σ</div><strong>Your result will appear here</strong><p>Fill in the marks on the left to calculate your score.</p></div>
+              <div class="result-content hidden" id="internal-result-content">
+                <div class="score-number"><strong id="internal-total">—</strong><span>/ 100</span></div>
+                <div class="score-track"><span id="internal-progress"></span></div>
+                <div class="score-caption" id="internal-status">Weighted score</div>
+                <div class="breakdown" id="internal-breakdown"></div>
+                <button class="btn btn-outline-light" id="save-internal">Save this result <span>＋</span></button>
+              </div>
+              <div class="result-foot"><span>ⓘ</span> Estimated result. Always verify the assessment weights with your current course plan.</div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page-panel" id="panel-sgpa" data-panel="sgpa">
+          <div class="page-intro">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> SEMESTER PERFORMANCE</div><h1>SGPA <span>calculator.</span></h1><p class="lead">Enter each subject's credits and awarded grade points to calculate your semester GPA.</p></div>
+            <div class="intro-mark">02 <span>/ 03</span></div>
+          </div>
+          <div class="formula-banner"><div class="formula-eq">SGPA = <span>Σ (Credit × Grade Point)</span> <i>/</i> <span>Σ Credits</span></div><p>Each subject contributes according to its credit value.</p></div>
+          <div class="calculator-layout">
+            <div class="form-card wide-card">
+              <div class="card-title-row"><div><span class="eyebrow">SUBJECT BREAKDOWN</span><h2>Your semester subjects</h2></div><span class="small-badge" id="sgpa-subject-count">6 SUBJECTS</span></div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>SUBJECT</th><th>CREDITS</th><th>GRADE POINT <span class="th-hint">0–10</span></th><th>CREDIT POINTS</th><th></th></tr></thead>
+                  <tbody id="sgpa-rows"></tbody>
+                </table>
+              </div>
+              <div class="table-actions"><button class="btn btn-add" id="add-subject">＋ Add subject</button><button class="text-button" id="clear-subjects">Clear all</button></div>
+              <div class="button-row">
+                <button class="btn btn-primary" id="save-sgpa">Save SGPA result <span>＋</span></button>
+                <button class="btn btn-quiet" id="reset-sgpa">Reset table</button>
+              </div>
+              <p class="fine-print">Enter grade points from your applicable Chandigarh University grading scheme or grade card. This calculator does not guess a letter-grade conversion.</p>
+            </div>
+            <aside class="result-card result-card-light">
+              <div class="result-top"><span class="result-label">SEMESTER RESULT</span><span class="result-live"><i></i> LIVE RESULT</span></div>
+              <div class="score-number dark-score"><strong id="sgpa-value">—</strong><span>/ 10.00</span></div>
+              <div class="score-track light-track"><span id="sgpa-progress"></span></div>
+              <div class="score-caption dark-caption" id="sgpa-caption">Add subject credits and grade points.</div>
+              <div class="metric-grid">
+                <div><small>TOTAL CREDITS</small><strong id="sgpa-credits">0</strong></div>
+                <div><small>CREDIT POINTS</small><strong id="sgpa-points">0.00</strong></div>
+              </div>
+              <div class="formula-note"><strong>How it works</strong><p>The app multiplies each subject's credit by its grade point, adds the credit points, then divides by the total credits.</p></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page-panel" id="panel-cgpa" data-panel="cgpa">
+          <div class="page-intro">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> OVERALL PERFORMANCE</div><h1>CGPA <span>calculator.</span></h1><p class="lead">Combine your semester SGPAs using each semester's total credits.</p></div>
+            <div class="intro-mark">03 <span>/ 03</span></div>
+          </div>
+          <div class="formula-banner"><div class="formula-eq">CGPA = <span>Σ (SGPA × Semester Credits)</span> <i>/</i> <span>Σ Credits</span></div><p>Credit-weighted average across your completed semesters.</p></div>
+          <div class="calculator-layout">
+            <div class="form-card wide-card">
+              <div class="card-title-row"><div><span class="eyebrow">SEMESTER HISTORY</span><h2>Your semester results</h2></div><span class="small-badge">UP TO 8 SEMESTERS</span></div>
+              <div class="table-wrap">
+                <table class="data-table semester-table">
+                  <thead><tr><th>SEMESTER</th><th>SGPA <span class="th-hint">0–10</span></th><th>TOTAL CREDITS</th><th>CREDIT POINTS</th><th></th></tr></thead>
+                  <tbody id="cgpa-rows"></tbody>
+                </table>
+              </div>
+              <div class="table-actions"><button class="btn btn-add" id="add-semester">＋ Add semester</button><button class="text-button" id="clear-semesters">Clear all</button></div>
+              <div class="button-row">
+                <button class="btn btn-primary" id="save-cgpa">Save CGPA result <span>＋</span></button>
+                <button class="btn btn-quiet" id="reset-cgpa">Reset table</button>
+              </div>
+              <p class="fine-print">Use the total semester credits from your grade card. If your university reports cumulative CGPA directly, compare the result with the official transcript.</p>
+            </div>
+            <aside class="result-card result-card-light">
+              <div class="result-top"><span class="result-label">CUMULATIVE RESULT</span><span class="result-live"><i></i> LIVE RESULT</span></div>
+              <div class="score-number dark-score"><strong id="cgpa-value">—</strong><span>/ 10.00</span></div>
+              <div class="score-track light-track"><span id="cgpa-progress"></span></div>
+              <div class="score-caption dark-caption" id="cgpa-caption">Add semester SGPA and credits.</div>
+              <div class="metric-grid">
+                <div><small>TOTAL CREDITS</small><strong id="cgpa-credits">0</strong></div>
+                <div><small>CREDIT POINTS</small><strong id="cgpa-points">0.00</strong></div>
+              </div>
+              <div class="formula-note"><strong>How it works</strong><p>Each semester SGPA is multiplied by its total credits. All credit points are added and divided by all counted credits.</p></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page-panel" id="panel-saved" data-panel="saved">
+          <div class="page-intro">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR CALCULATION HISTORY</div><h1>Saved <span>results.</span></h1><p class="lead">Keep useful calculations close and revisit them whenever you need.</p></div>
+            <div class="intro-mark">★ <span>/ SAVED</span></div>
+          </div>
+          <div class="saved-toolbar"><div><strong id="history-heading">Your saved calculations</strong><p>Stored locally in this browser.</p></div><button class="text-button danger-text" id="clear-history">Clear history</button></div>
+          <div class="history-list" id="history-list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
