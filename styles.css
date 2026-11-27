@@ -303,3 +303,21 @@ h1 span { color: #d89a4a; }
   .history-item { padding: 12px; gap: 10px; }
   .history-score { font-size: 14px; }
 }
+
+
+/* Detailed assessment model */
+.field-stack.detailed-fields { gap: 19px; }
+.field-section { border: 1px solid #edf0f4; border-radius: 10px; padding: 14px; background: #fcfdff; }
+.field-section + .field-section { margin-top: 4px; }
+.field-section-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.field-section-title strong { color: #37465d; font-size: 10px; }
+.field-section-title span { color: #a77a43; background: #fff4e5; border-radius: 6px; padding: 5px 7px; font-size: 8px; font-weight: 850; letter-spacing: .4px; white-space: nowrap; }
+.component-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
+.component-field { min-width: 0; }
+.component-field .field-label { display: flex; flex-wrap: wrap; align-items: baseline; margin-bottom: 6px; font-size: 9px; }
+.component-field .field-label span { font-size: 7px; white-space: nowrap; }
+@media (max-width: 650px) {
+  .field-section { padding: 11px; }
+  .component-grid { grid-template-columns: 1fr; gap: 10px; }
+  .field-section-title strong { font-size: 9px; }
+}
