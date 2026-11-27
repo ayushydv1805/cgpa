@@ -1,4 +1,4 @@
-import { mkdir, copyFile } from "node:fs/promises";
+import { mkdir, copyFile, cp } from "node:fs/promises";
 import { resolve } from "node:path";
 
 const root = process.cwd();
@@ -17,4 +17,5 @@ for (const file of files) {
   await copyFile(resolve(root, file), resolve(target, file));
 }
 
+await cp(resolve(root, "assets"), resolve(target, "assets"), { recursive: true, force: true });
 console.log("Prepared GradePilot web assets in ./www");
